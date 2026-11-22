@@ -49,7 +49,6 @@ export default {
   relevant: [{ label: "GitHub Trending API", url: "https://github.com/doforce/github-trending" }],
   social: {
     repo: { label: "Repository", url: "https://github.com/doforce/cylinder" },
-    bmac: { label: "Support me", url: "https://www.buymeacoffee.com/doforce" },
   },
 
   datePresets: [

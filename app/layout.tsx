@@ -6,7 +6,6 @@ import type { ReactNode } from "react"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { Inter } from "next/font/google"
-import Script from "next/script"
 import { Toaster } from "@/components/ui/sonner"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
@@ -31,15 +30,6 @@ export async function generateMetadata() {
 export default function IndexLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {process.env.NODE_ENV === "production" && (
-          <Script
-            src="https://stats.doforce.dpdns.org/script.js"
-            data-website-id="22d2bdb8-efdf-44db-9f4f-2109f0833d68"
-            strategy="afterInteractive"
-          />
-        )}
-      </head>
       <body className={`max-w-full ${inter.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <main className="flex min-h-screen flex-col gap-2">
