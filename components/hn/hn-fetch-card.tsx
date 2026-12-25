@@ -1,4 +1,4 @@
-import { fetchStory } from "@/lib/hn"
+import { fetchStoryCached } from "@/lib/hn-cache"
 import { HNCard } from "./hn-card"
 import { HNSearchHit } from "@/lib/types"
 
@@ -11,7 +11,7 @@ export async function HNFetchCard({
   index: number
   indexFrom: number
 }) {
-  const item = await fetchStory(id)
+  const item = await fetchStoryCached(id)
   if (!item) return <></>
   const {
     title,

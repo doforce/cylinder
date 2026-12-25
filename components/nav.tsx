@@ -26,6 +26,7 @@ export function NavLinks({ className }: { className?: string; onClickMenu?: () =
           title={item}
           aria-label={`Go to ${item} page`}
           href={item !== "search" ? `/${item}/1` : `/${item}`}
+          prefetch={true}
           className={cn("px-2 py-1", matchPath(item) ? "bg-accent" : "", className)}>
           {item !== "search" ? labelMenu(item) : <SearchIcon className="size-5" />}
         </HoverLink>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useTheme } from "next-themes"
-import { MoonIcon, SunIcon, Laptop2Icon } from "lucide-react"
+import { MoonIcon, SunIcon, LaptopMinimalIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { HTMLProps, ReactNode } from "react"
 
@@ -71,7 +71,7 @@ export function ThemeChange({ simple, className }: { simple?: boolean; className
           aria-label="Change to system theme"
           onClick={() => onChange("system")}
           className={theme === "system" || !theme ? "bg-accent" : undefined}>
-          <Laptop2Icon className="size-5 transition-transform hover:rotate-12" />
+          <LaptopMinimalIcon className="size-5 transition-transform hover:rotate-12" />
         </Button>
       </div>
     </>

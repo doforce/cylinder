@@ -1,7 +1,10 @@
 import config from "@/config"
 import type { MetadataRoute } from "next"
+import { cacheLife } from "next/cache"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  "use cache"
+  cacheLife("max")
   const { site, hnMenu } = config
 
   const menuMap: MetadataRoute.Sitemap = hnMenu.map(x => ({

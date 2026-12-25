@@ -3,7 +3,7 @@
 import useSWR from "swr"
 import { useDebounce } from "react-use"
 import { useEffect, useState } from "react"
-import { RotateCcwIcon, XIcon, SearchIcon, CheckSquareIcon, XSquareIcon } from "lucide-react"
+import { RotateCcwIcon, XIcon, SearchIcon, SquareCheckBigIcon, SquareXIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { HNCard } from "@/components/hn/hn-card"
 import { Pagination } from "./pagination"
@@ -87,7 +87,7 @@ export default function SearchPage() {
                     <span
                       onClick={onAddPreset}
                       className="absolute top-1/2 right-8 -translate-y-1/2 cursor-pointer px-3 transition-all md:right-10">
-                      <CheckSquareIcon className="size-4" />
+                      <SquareCheckBigIcon className="size-4" />
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
@@ -102,7 +102,7 @@ export default function SearchPage() {
                     <span
                       onClick={onRemovePreset}
                       className="absolute top-1/2 right-8 -translate-y-1/2 cursor-pointer px-3 transition-all md:right-10">
-                      <XSquareIcon className="size-4" />
+                      <SquareXIcon className="size-4" />
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>

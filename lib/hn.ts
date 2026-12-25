@@ -5,7 +5,7 @@ import { endOfDayTimestamp, toTimestamp } from "./utils"
 
 export async function request<T>(url: string, fn: string): Promise<T | undefined> {
   try {
-    const resp = await fetch(url, { next: { revalidate: 60 } })
+    const resp = await fetch(url)
     if (!resp.ok) {
       return
     }

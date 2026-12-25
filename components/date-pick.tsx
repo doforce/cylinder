@@ -37,12 +37,12 @@ export function DatePick({
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-2" align="start">
+      <PopoverContent className="w-auto p-2" align="start" collisionStrategy="shift">
         <Select onValueChange={value => setDate(dateAdd2utc(value, true))}>
           <SelectTrigger>
             <SelectValue placeholder="Select Preset" />
           </SelectTrigger>
-          <SelectContent position="popper">
+          <SelectContent position="popper" collisionStrategy="shift">
             {config.datePresets.map(({ count, label, unit }) => (
               <SelectItem key={`${count}_${unit}`} value={`${count}_${unit}`}>
                 {label}

@@ -25,13 +25,13 @@ export function HNFooter({
           hasNext && hasPre ? "justify-between" : "justify-center",
         )}>
         {hasPre && (
-          <BtnLink href={`/${tab}/${page - 1}`} aria-label="Previous page">
+          <BtnLink href={`/${tab}/${page - 1}`} prefetch={true} aria-label="Previous page">
             <ChevronLeftIcon className="size-5" />
             Previous
           </BtnLink>
         )}
         {hasNext && (
-          <BtnLink href={`/${tab}/${page + 1}`} aria-label="Next page">
+          <BtnLink href={`/${tab}/${page + 1}`} prefetch={true} aria-label="Next page">
             Next
             <ChevronRightIcon className="size-5" />
           </BtnLink>

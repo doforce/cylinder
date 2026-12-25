@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import config from "@/config"
-import { fetchStories } from "@/lib/hn"
+import { fetchStoriesCached } from "@/lib/hn-cache"
 import { Suspense } from "react"
 import { HNCardFallback } from "@/components/hn/hn-card-fallback"
 import { HNFooter } from "@/components/hn/hn-footer"
@@ -16,7 +16,7 @@ export async function HNServer({ tab, num }: { tab: string; num: string }) {
   const { hnPageSize } = config
   const page = Number.parseInt(num)
   const indexFrom = hnPageSize * (page - 1)
-  let ids = await fetchStories(tab)
+  let ids = await fetchStoriesCached(tab)
   if (!ids) {
     notFound()
   }
