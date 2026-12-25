@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "arrowParens": "avoid",
+  "semi": false,
+  "singleQuote": false,
+  "bracketSameLine": true,
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/globals.css",
+    "functions": ["cn", "cva", "clsx"]
+  },
+  "ignorePatterns": [
+    "src/components/ui/**",
+    "src/routeTree.gen.ts",
+    ".output/**",
+    "dist/**",
+    "public/**",
+    "pnpm-lock.yaml"
+  ]
+}
