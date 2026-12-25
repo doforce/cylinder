@@ -1,6 +1,6 @@
 {
   "name": "cylinder_hn",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "license": "MIT",
   "author": {
@@ -26,6 +26,7 @@
     "@tanstack/react-start": "^1.170.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "html-react-parser": "^6.1.14",
     "lucide-react": "^1.96.0",
