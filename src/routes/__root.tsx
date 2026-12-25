@@ -5,8 +5,8 @@ import config from "@/config"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { NotFound } from "@/components/not-found"
+import { LazyToaster } from "@/components/toaster"
 import { ThemeProvider } from "@/components/theme-provider"
-import { Toaster } from "@/components/ui/sonner"
 import appCss from "@/styles/globals.css?url"
 
 const {
@@ -61,7 +61,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               {children}
             </div>
             <Footer />
-            <Toaster />
+            <LazyToaster />
           </main>
         </ThemeProvider>
         <Scripts />

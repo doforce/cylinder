@@ -1,13 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router"
 import config from "@/config"
 import { StoriesPending, StoriesView } from "@/components/hn/hn-server"
-import { loadStoriesPage } from "@/lib/hn-query"
+import { loadStoryPage, storiesPageParams } from "@/lib/hn-query"
 
 const { tabLabel, textName, site } = config
 
 export const Route = createFileRoute("/$tab/$num")({
-  loader: ({ params, context: { queryClient } }) =>
-    loadStoriesPage(queryClient, params.tab, params.num),
+  loader: async ({ params, context: { queryClient } }) => {
+    const { tab, num } = storiesPageParams(params.tab, params.num)
+    await loadStoryPage(queryClient, tab, num)
+    return { tab, num }
+  },
+  headers: ({ loaderData }) =>
+    loaderData ? { "cache-control": config.hnPageCacheControl } : undefined,
   head: ({ params }) => ({
     meta: [
       {
@@ -22,6 +27,6 @@ export const Route = createFileRoute("/$tab/$num")({
 })
 
 function StoriesPage() {
-  const data = Route.useLoaderData()
-  return <StoriesView data={data} />
+  const { tab, num } = Route.useLoaderData()
+  return <StoriesView tab={tab} num={num} />
 }

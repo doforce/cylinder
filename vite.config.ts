@@ -11,5 +11,8 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  nitro: {
+    compressPublicAssets: true,
+  },
   plugins: [tailwindcss(), tanstackStart({ srcDirectory: "src" }), viteReact(), nitro()],
 })

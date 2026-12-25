@@ -3,28 +3,22 @@ import { queryOptions } from "@tanstack/react-query"
 import { notFound } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import config from "@/config"
-import { fetchStoriesCached, fetchStoryCached } from "./hn-cache"
+import { fetchStoryPageCached } from "./hn-cache"
 import { fetchSearch } from "./hn"
-import type { HNItem, HNSearchResult, SearchQuery } from "./types"
+import type { HNSearchResult, SearchQuery } from "./types"
 
-export const getStories = createServerFn({ method: "GET" })
-  .validator((tab: string) => tab)
-  .handler(async ({ data: tab }) => (await fetchStoriesCached(tab)) ?? null)
-
-export const getStory = createServerFn({ method: "GET" })
-  .validator((id: number) => id)
-  .handler(async ({ data: id }) => (await fetchStoryCached(id)) ?? null)
-
-export const storiesQueryOptions = (tab: string) =>
-  queryOptions({
-    queryKey: ["hn", "stories", tab],
-    queryFn: () => getStories({ data: tab }),
+export const getStoryPage = createServerFn({ method: "GET" })
+  .validator((input: { tab: string; num: number }) => input)
+  .handler(async ({ data: { tab, num } }) => {
+    if (!config.hnMenu.includes(tab)) return null
+    if (!Number.isSafeInteger(num) || num < 1) return null
+    return (await fetchStoryPageCached(tab, num)) ?? null
   })
 
-export const storyQueryOptions = (id: number) =>
+export const storyPageQueryOptions = (tab: string, num: number) =>
   queryOptions({
-    queryKey: ["hn", "story", id],
-    queryFn: (): Promise<HNItem | null> => getStory({ data: id }),
+    queryKey: ["hn", "storyPage", tab, num],
+    queryFn: () => getStoryPage({ data: { tab, num } }),
   })
 
 export const searchQueryOptions = (q: SearchQuery) =>
@@ -42,7 +36,7 @@ export const searchQueryOptions = (q: SearchQuery) =>
     queryFn: async (): Promise<HNSearchResult | null> => (await fetchSearch(q)) ?? null,
   })
 
-export async function loadStoriesPage(queryClient: QueryClient, tab: string, num: string) {
+export function storiesPageParams(tab: string, num: string) {
   if (!config.hnMenu.includes(tab)) {
     throw notFound()
   }
@@ -53,16 +47,14 @@ export async function loadStoriesPage(queryClient: QueryClient, tab: string, num
   if (!Number.isSafeInteger(pageNum) || pageNum < 1) {
     throw notFound()
   }
-  const ids = await queryClient.ensureQueryData(storiesQueryOptions(tab))
-  if (!ids) {
-    throw notFound()
-  }
-  const indexFrom = config.hnPageSize * (pageNum - 1)
-  const pageIds = ids.slice(indexFrom, indexFrom + config.hnPageSize)
-  for (const id of pageIds) {
-    void queryClient.prefetchQuery(storyQueryOptions(id))
-  }
-  return { tab, num: pageNum, indexFrom, total: ids.length, ids: pageIds }
+  return { tab, num: pageNum }
 }
 
-export type StoriesLoaderData = Awaited<ReturnType<typeof loadStoriesPage>>
+export async function loadStoryPage(queryClient: QueryClient, tab: string, num: number) {
+  const options = storyPageQueryOptions(tab, num)
+  if (import.meta.env.SSR) {
+    void queryClient.prefetchQuery(options)
+    return
+  }
+  await queryClient.ensureQueryData(options)
+}

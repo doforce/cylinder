@@ -1,12 +1,14 @@
 import { CopyIcon } from "lucide-react"
-import { toast } from "sonner"
 import config from "@/config"
 import { Button } from "@/components/ui/button"
+import { requestToaster } from "@/components/toaster"
 
 const { label, success, error } = config.copy
 
 export function CopyButton({ value, className }: { value: string; className?: string }) {
   async function copy() {
+    requestToaster()
+    const { toast } = await import("sonner")
     try {
       await navigator.clipboard.writeText(value)
       toast.success(success)

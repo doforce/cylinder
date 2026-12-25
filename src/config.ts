@@ -103,6 +103,8 @@ export default {
   hnCacheTtl: 60_000,
   hnCacheMaxEntries: 1000,
   queryStaleTime: 60_000,
+  hnPageCacheControl: "s-maxage=60, stale-while-revalidate=240",
+  searchCacheControl: "s-maxage=31536000",
   hnBase: "https://hacker-news.firebaseio.com/v0/",
   hnSearchBase: "https://hn.algolia.com/api/v1",
   hnSort: [

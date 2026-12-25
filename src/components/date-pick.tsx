@@ -1,15 +1,12 @@
-import { ReactNode } from "react"
+import { ReactNode, Suspense, lazy, useState } from "react"
 import { CalendarDaysIcon, XIcon } from "lucide-react"
-import { cn, dateFromPreset, displayDate } from "@/lib/utils"
+import { cn, displayDate } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select"
-import config, { type DatePreset } from "@/config"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
 
-export function presetKey(preset: DatePreset) {
-  return `${preset.count}_${preset.unit}`
-}
+const DatePickContent = lazy(() =>
+  import("./date-pick-content").then(module => ({ default: module.DatePickContent })),
+)
 
 export function DatePick({
   className,
@@ -22,8 +19,9 @@ export function DatePick({
   setDate: (s?: Date) => void
   children?: ReactNode
 }) {
+  const [open, setOpen] = useState(false)
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           variant="outline"
@@ -39,25 +37,11 @@ export function DatePick({
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-2" align="start" collisionStrategy="shift">
-        <Select
-          onValueChange={key => {
-            const preset = config.datePresets.find(p => presetKey(p) === key)
-            if (preset) setDate(dateFromPreset(preset, true))
-          }}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select Preset" />
-          </SelectTrigger>
-          <SelectContent position="popper" collisionStrategy="shift">
-            {config.datePresets.map(preset => (
-              <SelectItem key={presetKey(preset)} value={presetKey(preset)}>
-                {preset.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Calendar mode="single" selected={date} onSelect={setDate} autoFocus />
-      </PopoverContent>
+      {open && (
+        <Suspense fallback={null}>
+          <DatePickContent date={date} setDate={setDate} />
+        </Suspense>
+      )}
     </Popover>
   )
 }

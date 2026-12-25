@@ -81,6 +81,7 @@ export const Route = createFileRoute("/search")({
       { property: "og:url", content: `${config.site}/search` },
     ],
   }),
+  headers: () => ({ "cache-control": config.searchCacheControl }),
   component: SearchPage,
 })
 
