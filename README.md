@@ -9,4 +9,4 @@ It's a website where you can visit and search all [Hacker News](https://news.yco
 ],
 ```
 
-It is built by [Next.js](https://nextjs.org/), and is full responsive.
+It is built with [TanStack Start](https://tanstack.com/start) and [TanStack Router](https://tanstack.com/router), with [TanStack Query](https://tanstack.com/query) for data fetching, Tailwind CSS and shadcn/ui for styling, and is fully responsive.

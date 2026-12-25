@@ -1,13 +1,11 @@
 /node_modules
 /coverage
-.vercel
-/.next/
-/out/
-/build
+/.output/
+/.tanstack/
+/dist/
 .DS_Store
 *.pem
 .env*.local
 .env
 *.tsbuildinfo
-next-env.d.ts
-dist
+.vercel
