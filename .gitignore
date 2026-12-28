@@ -1,7 +1,6 @@
 /node_modules
 /coverage
 /.output/
-/.tanstack/
 /dist/
 .DS_Store
 *.pem

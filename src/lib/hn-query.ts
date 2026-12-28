@@ -1,27 +1,22 @@
 import type { QueryClient } from "@tanstack/react-query"
 import { queryOptions } from "@tanstack/react-query"
 import { notFound } from "@tanstack/react-router"
-import { createServerFn } from "@tanstack/react-start"
 import config from "@/config"
-import { fetchStoryPageCached } from "./hn-cache"
-import { fetchSearch } from "./hn"
-import type { HNSearchResult, SearchQuery } from "./types"
+import { fetchSearch, fetchStories, fetchStory } from "./hn"
 
-export const getStoryPage = createServerFn({ method: "GET" })
-  .validator((input: { tab: string; num: number }) => input)
-  .handler(async ({ data: { tab, num } }) => {
-    if (!config.hnMenu.includes(tab)) return null
-    if (!Number.isSafeInteger(num) || num < 1) return null
-    return (await fetchStoryPageCached(tab, num)) ?? null
-  })
-
-export const storyPageQueryOptions = (tab: string, num: number) =>
+export const storyIdsQueryOptions = (tab: string) =>
   queryOptions({
-    queryKey: ["hn", "storyPage", tab, num],
-    queryFn: () => getStoryPage({ data: { tab, num } }),
+    queryKey: ["hn", "storyIds", tab],
+    queryFn: ({ signal }) => fetchStories(tab, signal),
   })
 
-export const searchQueryOptions = (q: SearchQuery) =>
+export const storyItemQueryOptions = (id: number) =>
+  queryOptions({
+    queryKey: ["hn", "storyItem", id],
+    queryFn: ({ signal }) => fetchStory(id, signal),
+  })
+
+export const searchQueryOptions = (q: Parameters<typeof fetchSearch>[0]) =>
   queryOptions({
     queryKey: [
       "hn",
@@ -33,7 +28,7 @@ export const searchQueryOptions = (q: SearchQuery) =>
       q.from?.getTime() ?? null,
       q.to?.getTime() ?? null,
     ],
-    queryFn: async (): Promise<HNSearchResult | null> => (await fetchSearch(q)) ?? null,
+    queryFn: async ({ signal }) => fetchSearch(q, signal),
   })
 
 export function storiesPageParams(tab: string, num: string) {
@@ -50,11 +45,20 @@ export function storiesPageParams(tab: string, num: string) {
   return { tab, num: pageNum }
 }
 
-export async function loadStoryPage(queryClient: QueryClient, tab: string, num: number) {
-  const options = storyPageQueryOptions(tab, num)
-  if (import.meta.env.SSR) {
-    void queryClient.prefetchQuery(options)
-    return
-  }
-  await queryClient.ensureQueryData(options)
+export function pageStoryIds(ids: number[], num: number) {
+  const indexFrom = config.hnPageSize * (num - 1)
+  return { indexFrom, pageIds: ids.slice(indexFrom, indexFrom + config.hnPageSize) }
+}
+
+export function prefetchStoryPage(queryClient: QueryClient, tab: string, num: number) {
+  void queryClient
+    .fetchQuery(storyIdsQueryOptions(tab))
+    .then(ids => {
+      if (!ids) return
+      const { pageIds } = pageStoryIds(ids, num)
+      for (const id of pageIds) {
+        void queryClient.prefetchQuery(storyItemQueryOptions(id))
+      }
+    })
+    .catch(() => {})
 }

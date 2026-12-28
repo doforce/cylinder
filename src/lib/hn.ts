@@ -2,30 +2,31 @@ import config from "@/config"
 import type { HNItem, HNSearchResult, SearchQuery } from "./types"
 import { endOfDayTimestamp, toTimestamp } from "./utils"
 
-export async function request<T>(url: string, caller: string): Promise<T | undefined> {
+export async function request<T>(url: string, caller: string, signal?: AbortSignal): Promise<T> {
+  const signals = [AbortSignal.timeout(config.requestTimeoutMs)]
+  if (signal) signals.push(signal)
   try {
-    const resp = await fetch(url)
+    const resp = await fetch(url, { signal: AbortSignal.any(signals) })
     if (!resp.ok) {
-      return
+      throw new Error(`HTTP ${resp.status}`)
     }
     return await resp.json()
   } catch (e) {
+    if (signal?.aborted) throw e
     console.error(caller, "ERROR", url, (e as Error).message)
-    return
+    throw e
   }
 }
 
-export async function fetchStories(tab: string) {
-  const url = `${config.hnBase}${tab}.json`
-  return await request<number[]>(url, "fetchStories")
+export function fetchStories(tab: string, signal?: AbortSignal) {
+  return request<number[] | null>(`${config.hnBase}${tab}.json`, "fetchStories", signal)
 }
 
-export async function fetchStory(id: number) {
-  const url = `${config.hnBase}item/${id}.json`
-  return await request<HNItem>(url, "getStory")
+export function fetchStory(id: number, signal?: AbortSignal) {
+  return request<HNItem | null>(`${config.hnBase}item/${id}.json`, "fetchStory", signal)
 }
 
-export async function fetchSearch(q: SearchQuery) {
+export function fetchSearch(q: SearchQuery, signal?: AbortSignal) {
   const { from, to, query, tags, page, sort } = q
   const numericFilters = [
     from ? `created_at_i>=${toTimestamp(from)}` : undefined,
@@ -42,5 +43,5 @@ export async function fetchSearch(q: SearchQuery) {
     .filter(([, val]) => val !== undefined)
     .map(([key, val]) => `${encodeURIComponent(key)}=${encodeURIComponent(val as string)}`)
     .join("&")
-  return await request<HNSearchResult>(`${config.hnSearchBase}/${sort}?${qs}`, "fetchSearch")
+  return request<HNSearchResult>(`${config.hnSearchBase}/${sort}?${qs}`, "fetchSearch", signal)
 }

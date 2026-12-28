@@ -76,6 +76,11 @@ export default {
     error: "Copy failed, copy it manually",
   },
 
+  loadError: {
+    message: "Failed to load from Hacker News. Check your connection and try again.",
+    retry: "Retry",
+  },
+
   resources: [
     { label: "Hacker News API", url: "https://github.com/HackerNews/API" },
     { label: "Hacker News Search API", url: "https://hn.algolia.com/api" },
@@ -98,13 +103,11 @@ export default {
     { count: 10, label: "10 year ago", unit: "year" },
   ],
 
-  hnPageSize: 30,
-  skeletonCount: 6,
-  hnCacheTtl: 60_000,
-  hnCacheMaxEntries: 1000,
+  hnPageSize: 15,
   queryStaleTime: 60_000,
-  hnPageCacheControl: "s-maxage=60, stale-while-revalidate=240",
-  searchCacheControl: "s-maxage=31536000",
+  queryRetry: 2,
+  requestTimeoutMs: 15_000,
+  pendingMs: 150,
   hnBase: "https://hacker-news.firebaseio.com/v0/",
   hnSearchBase: "https://hn.algolia.com/api/v1",
   hnSort: [
