@@ -1,6 +1,6 @@
 {
   "name": "cylinder_hn",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "license": "MIT",
   "author": {
@@ -54,6 +54,5 @@
   "overrides": {
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0"
-  },
-  "packageManager": "pnpm@12.30.1"
+  }
 }
