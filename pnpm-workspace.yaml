@@ -1,3 +1,6 @@
+packages:
+  - "."
+
 minimumReleaseAgeExclude:
   - "@fontsource-variable/inter@6.0.0"
   - html-react-parser@6.1.14
