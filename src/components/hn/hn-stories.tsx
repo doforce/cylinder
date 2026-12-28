@@ -9,10 +9,10 @@ import { LoadError } from "@/components/load-error"
 import { NoData } from "@/components/no-data"
 import BackTop from "@/components/back-top"
 
-export function StoriesPending() {
+export function StoriesPending({ count = config.hnPageSize }: { count?: number } = {}) {
   return (
     <ItemGrid>
-      {Array.from({ length: config.skeletonCount }).map((_, i) => (
+      {Array.from({ length: count }).map((_, i) => (
         <HNCardFallback key={i} className="max-w-2xl" />
       ))}
     </ItemGrid>
@@ -48,8 +48,8 @@ export function StoriesView({ tab, num }: { tab: string; num: number }) {
     )
   const failedCount = itemQueries.filter(q => q.isError).length
 
-  if (isLoading && loaded.length === 0) {
-    return <StoriesPending />
+  if (isLoading) {
+    return <StoriesPending count={Math.min(config.hnPageSize, pageIds.length)} />
   }
 
   if (loaded.length === 0) {

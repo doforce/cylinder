@@ -103,8 +103,7 @@ export default {
     { count: 10, label: "10 year ago", unit: "year" },
   ],
 
-  hnPageSize: 30,
-  skeletonCount: 6,
+  hnPageSize: 15,
   queryStaleTime: 60_000,
   queryRetry: 2,
   requestTimeoutMs: 15_000,

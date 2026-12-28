@@ -35,7 +35,7 @@ There is no test script.
 
 ## Conventions
 
-- Menus, page size, tags, sorts, date presets, skeleton count, cache stale time, retry and timeout settings, tab labels and other user-visible text or tunables live in `config.ts`; components read from there.
+- Menus, page size, tags, sorts, date presets, cache stale time, retry and timeout settings, tab labels and other user-visible text or tunables live in `config.ts`; components read from there.
 - Reuse the stack already in `package.json` (Vite, TanStack Router, TanStack Query, React 19, Tailwind v4, shadcn/radix, `cn`, next-themes). Ask before adding a dependency, except dependencies the shadcn CLI adds for `src/components/ui/`.
 - Fetch through `lib/hn.ts` only. `request()` throws on HTTP errors and aborts on timeout; TanStack Query retries according to `config.queryRetry`. Firebase returning `null` for a missing item is normal and is filtered out, not treated as an error.
 - Route `loader` functions stay synchronous: validate params with `storiesPageParams` and call non-blocking `prefetchStoryPage`. Never `await` network data in a loader. Loading, error and empty states belong to `StoriesView` (and to `useQuery` in search).
