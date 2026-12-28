@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useDebounce } from "react-use"
 import { RotateCcwIcon, SearchIcon, XIcon } from "lucide-react"
 import config from "@/config"
 import { HNCard } from "@/components/hn/hn-card"
 import { ItemGrid } from "@/components/item-grid"
+import { LoadError } from "@/components/load-error"
 import { NoData } from "@/components/no-data"
 import { CommentCard } from "@/components/search/comment-card"
 import { HNFilter, type FilterPatch } from "@/components/search/filter"
@@ -17,14 +18,6 @@ import { formatDay, parseDay } from "@/lib/utils"
 
 const defaultSort = config.hnSort[0].key
 const defaultTags = config.hnSupportTags[0].key
-
-const emptySubscribe = () => () => {}
-const getClientSnapshot = () => true
-const getServerSnapshot = () => false
-
-function useHydrated() {
-  return useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot)
-}
 
 export interface SearchRouteParams {
   sort?: string
@@ -81,7 +74,6 @@ export const Route = createFileRoute("/search")({
       { property: "og:url", content: `${config.site}/search` },
     ],
   }),
-  headers: () => ({ "cache-control": config.searchCacheControl }),
   component: SearchPage,
 })
 
@@ -95,7 +87,6 @@ function SearchPage() {
   const from = parseDay(params.from)
   const to = parseDay(params.to)
   const [searchText, setSearchText] = useState(query)
-  const hydrated = useHydrated()
 
   const updateSearch = useCallback(
     (patch: Partial<SearchRouteParams>) => {
@@ -126,12 +117,12 @@ function SearchPage() {
     [searchText, query],
   )
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     ...searchQueryOptions({ sort, tags, page, query, from, to }),
-    enabled: hydrated && query.length > 0,
+    enabled: query.length > 0,
   })
 
-  const loading = query.length > 0 && (!hydrated || isLoading)
+  const loading = query.length > 0 && isLoading
 
   useEffect(() => {
     if (data && data.page !== page) {
@@ -192,6 +183,9 @@ function SearchPage() {
       </div>
       <HNFilter state={{ sort, tags, from, to }} onChange={onFilterChange} />
       {loading && <RotateCcwIcon className="my-2 size-5 animate-spin md:size-6" />}
+      {isError && query.length > 0 && !loading ? (
+        <LoadError className="my-4 text-center" onRetry={() => void refetch()} />
+      ) : null}
       <ItemGrid>
         {data?.hits.map((item, index) =>
           item._tags.includes("comment") ? (
@@ -213,7 +207,7 @@ function SearchPage() {
           className="my-2"
           onPageChange={p => updateSearch({ page: p || undefined })}
         />
-      ) : query && !loading && (!data || data.hits.length === 0) ? (
+      ) : query && !loading && !isError && (!data || data.hits.length === 0) ? (
         <NoData className="mt-4" />
       ) : (
         <div></div>

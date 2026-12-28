@@ -1,4 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "tanstack-start"
+  "framework": "vite",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/search", "destination": "/index.html" },
+    {
+      "source": "/:tab(topstories|newstories|beststories|showstories|askstories|jobstories)/:num(\\d+)",
+      "destination": "/index.html"
+    }
+  ]
 }

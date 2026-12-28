@@ -9,4 +9,11 @@ It's a website where you can visit and search all [Hacker News](https://news.yco
 ],
 ```
 
-It is built with [TanStack Start](https://tanstack.com/start) and [TanStack Router](https://tanstack.com/router), with [TanStack Query](https://tanstack.com/query) for data fetching, Tailwind CSS and shadcn/ui for styling, and is fully responsive.
+It is a pure client-side SPA built with [Vite](https://vite.dev/) and [TanStack Router](https://tanstack.com/router), with [TanStack Query](https://tanstack.com/query) fetching directly from the browser, Tailwind CSS and shadcn/ui for styling, and is fully responsive.
+
+```bash
+pnpm install
+pnpm dev       # http://localhost:3000
+pnpm build     # outputs static assets to dist/
+pnpm preview   # serve the production build locally
+```

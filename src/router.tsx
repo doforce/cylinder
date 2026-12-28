@@ -1,6 +1,5 @@
 import { QueryClient } from "@tanstack/react-query"
 import { createRouter } from "@tanstack/react-router"
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
 import config from "@/config"
 import { NotFound } from "@/components/not-found"
 import { routeTree } from "./routeTree.gen"
@@ -29,30 +28,22 @@ function stringifySearch(search: Record<string, unknown>) {
   return query ? `?${query}` : ""
 }
 
-export function getRouter() {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: config.queryStaleTime,
-      },
-    },
-  })
-  const router = createRouter({
+export function createAppRouter(queryClient: QueryClient) {
+  return createRouter({
     routeTree,
     context: { queryClient },
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
+    defaultPendingMs: config.pendingMs,
     scrollRestoration: true,
     parseSearch,
     stringifySearch,
     defaultNotFoundComponent: () => <NotFound />,
   })
-  setupRouterSsrQueryIntegration({ router, queryClient })
-  return router
 }
 
 declare module "@tanstack/react-router" {
   interface Register {
-    router: ReturnType<typeof getRouter>
+    router: ReturnType<typeof createAppRouter>
   }
 }
